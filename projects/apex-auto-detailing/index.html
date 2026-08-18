@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<script>document.documentElement.classList.remove('no-js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Auto Detailing — Premium Mobile &amp; In-Shop Car Detailing</title>
+<meta name="description" content="Apex Auto Detailing delivers meticulous interior and exterior detailing, paint correction, and ceramic coating. Premium detailing, local service, by appointment.">
+<meta name="theme-color" content="#08080a">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apex Auto Detailing — Your Car. Absolutely Dialed In.">
+<meta property="og:description" content="Premium interior and exterior detailing, paint correction, and ceramic coating. Book your appointment today.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2308080a'/%3E%3Cpath d='M50 20 L78 68 H22 Z' fill='none' stroke='%23C9A24B' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M50 42 L64 68 H36 Z' fill='%23C9A24B'/%3E%3C/svg%3E">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#08080a',
+          surface: '#131316',
+          surface2: '#1c1c20',
+          line: '#26262b',
+          text: '#F4F3EF',
+          muted: '#9c9ba3',
+          gold: '#C9A24B',
+          goldlight: '#E4C579',
+          golddark: '#8F7333',
+        },
+        fontFamily: {
+          heading: ['Archivo', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+        boxShadow: {
+          gold: '0 0 0 1px rgba(201,162,75,0.4), 0 8px 30px -10px rgba(201,162,75,0.35)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #08080a;
+    background-image:
+      radial-gradient(1200px 600px at 15% -10%, rgba(201,162,75,0.08), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(201,162,75,0.05), transparent 55%);
+  }
+
+  /* subtle film-grain texture for a tactile, premium feel */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection { background: #C9A24B; color: #08080a; }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #08080a; }
+  ::-webkit-scrollbar-thumb { background: #26262b; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a41; }
+
+  a, button { cursor: pointer; }
+
+  :focus-visible {
+    outline: 2px solid #C9A24B;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .text-balance { text-wrap: balance; }
+
+  .eyebrow {
+    letter-spacing: 0.22em;
+  }
+
+  .fill-underline {
+    background-image: linear-gradient(#C9A24B, #C9A24B);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size 0.35s ease;
+  }
+  .fill-underline:hover { background-size: 100% 2px; }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #E4C579, #C9A24B);
+    color: #14110a;
+  }
+  .btn-gold:hover { background: linear-gradient(180deg, #efd48c, #d8ae57); }
+  .btn-gold:active { background: #b8913f; }
+
+  .card-hover {
+    transition: transform 0.45s cubic-bezier(.2,.8,.2,1), border-color 0.45s ease, box-shadow 0.45s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,162,75,0.45);
+    box-shadow: 0 24px 60px -24px rgba(0,0,0,0.65), 0 0 0 1px rgba(201,162,75,0.15);
+  }
+
+  .img-zoom { transition: transform 1.1s cubic-bezier(.16,1,.3,1); }
+  .img-zoom-wrap:hover .img-zoom { transform: scale(1.08); }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(.2,.8,.2,1), transform 0.8s cubic-bezier(.2,.8,.2,1);
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+  }
+  .no-js .reveal { opacity: 1; transform: none; }
+
+  /* before / after slider */
+  .ba-wrap { position: relative; overflow: hidden; touch-action: pan-y; }
+  .ba-after { position: absolute; inset: 0; overflow: hidden; }
+  .ba-handle {
+    position: absolute; top: 0; bottom: 0;
+    width: 3px; background: #C9A24B;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
+    pointer-events: none;
+  }
+  .ba-knob {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px; height: 46px; border-radius: 999px;
+    background: #C9A24B;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px -6px rgba(0,0,0,0.6);
+    pointer-events: none;
+  }
+  .ba-range {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    -webkit-appearance: none; appearance: none;
+    background: transparent; margin: 0; cursor: ew-resize; z-index: 10;
+  }
+  .ba-range::-webkit-slider-thumb { -webkit-appearance: none; width: 46px; height: 100%; background: transparent; }
+  .ba-range::-moz-range-thumb { width: 46px; height: 100%; background: transparent; border: none; }
+  .ba-range::-moz-range-track { background: transparent; }
+
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .faq-icon { transform: rotate(45deg); }
+
+  .fallback-bg {
+    background:
+      radial-gradient(circle at 30% 20%, rgba(201,162,75,0.14), transparent 55%),
+      linear-gradient(160deg, #1c1c20, #0c0c0e);
+  }
+
+  .stagger-menu { transition: opacity .35s ease, visibility .35s ease; }
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 32s linear infinite; }
+</style>
+</head>
+
+<body class="bg-ink font-body text-text antialiased">
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; } #mobile-menu, .stagger-menu { display: none !important; }</style></noscript>
+<div class="grain" aria-hidden="true"></div>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-gold focus:text-ink focus:px-4 focus:py-2 focus:rounded-md font-semibold">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <svg width="30" height="30" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M50 12 L86 76 H14 Z" stroke="#C9A24B" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M50 40 L68 76 H32 Z" fill="#C9A24B"/>
+        </svg>
+        <span class="font-heading font-extrabold text-xl tracking-tight text-text">APEX<span class="text-gold">.</span></span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-9" aria-label="Primary">
+        <a href="#services" class="fill-underline text-sm font-medium text-muted hover:text-text transition-colors">Services</a>
+        <a href="#gallery" class="fill-underline text-sm font-medium text-muted hover:text-text transition-colors">Gallery</a>
+        <a href="#reviews" class="fill-underline text-sm font-medium text-muted hover:text-text transition-colors">Reviews</a>
+        <a href="#faq" class="fill-underline text-sm font-medium text-muted hover:text-text transition-colors">FAQ</a>
+        <a href="#contact" class="fill-underline text-sm font-medium text-muted hover:text-text transition-colors">Contact</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-5">
+        <a href="tel:+15550102847" class="text-sm font-medium text-muted hover:text-text transition-colors">(555) 010-2847</a>
+        <a href="#booking" class="btn-gold font-heading font-bold text-sm tracking-wide px-6 py-3 rounded-full transition-colors">
+          BOOK NOW
+        </a>
+      </div>
+
+      <button id="menu-btn" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-line text-text" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg id="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="stagger-menu lg:hidden invisible opacity-0 fixed inset-0 top-20 bg-ink border-t border-line">
+    <nav class="flex flex-col px-6 py-10 gap-1" aria-label="Mobile">
+      <a href="#services" class="mobile-link py-4 text-2xl font-heading font-semibold border-b border-line">Services</a>
+      <a href="#gallery" class="mobile-link py-4 text-2xl font-heading font-semibold border-b border-line">Gallery</a>
+      <a href="#reviews" class="mobile-link py-4 text-2xl font-heading font-semibold border-b border-line">Reviews</a>
+      <a href="#faq" class="mobile-link py-4 text-2xl font-heading font-semibold border-b border-line">FAQ</a>
+      <a href="#contact" class="mobile-link py-4 text-2xl font-heading font-semibold border-b border-line">Contact</a>
+      <a href="tel:+15550102847" class="mt-6 text-center text-muted font-medium">(555) 010-2847</a>
+      <a href="#booking" class="mobile-link btn-gold text-center font-heading font-bold tracking-wide px-6 py-4 rounded-full mt-4">BOOK YOUR DETAIL</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative min-h-[100svh] flex items-end overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&amp;w=2069&amp;auto=format&amp;fit=crop"
+         alt="Dark, detailed sports car finished with a high-gloss detail, photographed on an open road"
+         class="absolute inset-0 w-full h-full object-cover"
+         onerror="this.style.opacity=0" fetchpriority="high">
+    <div class="absolute inset-0 fallback-bg -z-10"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-transparent to-ink/40"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pb-20 sm:pb-28 pt-40 w-full">
+    <p class="reveal eyebrow text-xs sm:text-sm font-semibold text-gold uppercase mb-6">Premium Auto Detailing — By Appointment</p>
+    <h1 class="reveal reveal-delay-1 font-heading font-black uppercase leading-[0.94] tracking-tight text-balance text-[13vw] sm:text-7xl md:text-8xl lg:text-[7.5rem] max-w-5xl">
+      Your Car.<br><span class="text-gold">Absolutely</span> Dialed In.
+    </h1>
+    <p class="reveal reveal-delay-2 mt-7 text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+      Apex Auto Detailing delivers meticulous interior and exterior detailing for drivers who expect more from their vehicle — and from the people who care for it.
+    </p>
+
+    <div class="reveal reveal-delay-3 mt-9 flex flex-wrap items-center gap-4">
+      <a href="#booking" class="btn-gold font-heading font-bold tracking-wide px-8 py-4 rounded-full inline-flex items-center gap-2 transition-colors">
+        BOOK YOUR DETAIL
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#services" class="font-heading font-bold tracking-wide px-8 py-4 rounded-full border border-white/25 hover:border-white/60 hover:bg-white/5 transition-colors">
+        VIEW SERVICES
+      </a>
+    </div>
+
+    <div class="reveal reveal-delay-4 mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-muted font-medium">
+      <span class="inline-flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg> Premium Detailing</span>
+      <span class="text-line">•</span>
+      <span>Local Service</span>
+      <span class="text-line">•</span>
+      <span>By Appointment</span>
+    </div>
+  </div>
+
+  <a href="#social-proof" aria-label="Scroll to learn more" class="hidden sm:flex absolute bottom-8 right-8 w-11 h-11 rounded-full border border-white/20 items-center justify-center text-muted hover:text-gold hover:border-gold/50 transition-colors animate-bounce">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- ============ SOCIAL PROOF ============ -->
+<section id="social-proof" class="border-y border-line bg-surface/40">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 text-center">
+      <div class="reveal">
+        <p class="stat-num font-heading font-black text-5xl sm:text-6xl text-text" data-count="500" data-suffix="+">0</p>
+        <p class="mt-2 text-sm uppercase tracking-widest text-muted">Vehicles Detailed</p>
+      </div>
+      <div class="reveal reveal-delay-1 sm:border-x sm:border-line">
+        <div class="flex items-center justify-center gap-1 mb-1" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+        </div>
+        <p class="font-heading font-black text-5xl sm:text-6xl text-text">4.9<span class="text-2xl text-muted">/5</span></p>
+        <p class="mt-2 text-sm uppercase tracking-widest text-muted">Customer Rating</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <p class="stat-num font-heading font-black text-5xl sm:text-6xl text-text" data-count="5" data-suffix="+">0</p>
+        <p class="mt-2 text-sm uppercase tracking-widest text-muted">Years Experience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="py-24 sm:py-32">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-16">
+      <p class="eyebrow text-xs font-semibold text-gold uppercase mb-4">What We Offer</p>
+      <h2 class="font-heading font-extrabold text-4xl sm:text-5xl leading-tight text-balance">Detailing Services Built Around Your Vehicle</h2>
+      <p class="mt-5 text-muted text-lg leading-relaxed">From a quick interior refresh to full paint correction and ceramic protection — every package starts with an inspection so your quote fits your car, not a generic price list.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Interior -->
+      <article class="reveal card-hover group relative rounded-3xl border border-line bg-surface p-8 flex flex-col">
+        <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V9a2 2 0 012-2h12a2 2 0 012 2v8"/><path d="M4 17h16v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2z"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-xl mb-2">Interior Detail</h3>
+        <p class="text-muted text-sm leading-relaxed flex-1">Deep interior cleaning, vacuuming, stain treatment, surfaces, and finishing — every panel, vent, and seam.</p>
+        <div class="mt-6 pt-6 border-t border-line flex items-center justify-between">
+          <div>
+            <span class="text-xs text-muted uppercase tracking-wide">Starting at</span>
+            <p class="font-heading font-extrabold text-2xl text-text">$149</p>
+          </div>
+          <button data-service="Interior Detail" class="service-cta w-11 h-11 rounded-full border border-line group-hover:border-gold group-hover:bg-gold group-hover:text-ink flex items-center justify-center transition-colors" aria-label="Book Interior Detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Exterior -->
+      <article class="reveal reveal-delay-1 card-hover group relative rounded-3xl border border-line bg-surface p-8 flex flex-col">
+        <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-5a2 2 0 012-1h10a2 2 0 012 1l2 5"/><path d="M3 12v5a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-5H3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-xl mb-2">Exterior Detail</h3>
+        <p class="text-muted text-sm leading-relaxed flex-1">Hand wash, wheels, tires, paint cleaning, and finishing for a deep, reflective shine.</p>
+        <div class="mt-6 pt-6 border-t border-line flex items-center justify-between">
+          <div>
+            <span class="text-xs text-muted uppercase tracking-wide">Starting at</span>
+            <p class="font-heading font-extrabold text-2xl text-text">$129</p>
+          </div>
+          <button data-service="Exterior Detail" class="service-cta w-11 h-11 rounded-full border border-line group-hover:border-gold group-hover:bg-gold group-hover:text-ink flex items-center justify-center transition-colors" aria-label="Book Exterior Detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Full Detail -->
+      <article class="reveal reveal-delay-2 card-hover group relative rounded-3xl border border-gold/50 bg-gradient-to-b from-gold/[0.08] to-surface p-8 flex flex-col shadow-gold">
+        <span class="absolute -top-3 left-8 bg-gold text-ink text-[11px] font-heading font-bold tracking-widest uppercase px-3 py-1 rounded-full">Most Popular</span>
+        <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-xl mb-2">Full Detail</h3>
+        <p class="text-muted text-sm leading-relaxed flex-1">Complete interior + exterior transformation — our most comprehensive single-visit package.</p>
+        <div class="mt-6 pt-6 border-t border-gold/25 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-muted uppercase tracking-wide">Starting at</span>
+            <p class="font-heading font-extrabold text-2xl text-text">$249</p>
+          </div>
+          <button data-service="Full Detail" class="service-cta w-11 h-11 rounded-full bg-gold text-ink flex items-center justify-center hover:scale-105 transition-transform" aria-label="Book Full Detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Paint Correction -->
+      <article class="reveal card-hover group relative rounded-3xl border border-line bg-surface p-8 flex flex-col">
+        <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 3.3a2.4 2.4 0 013.4 3.4L7 18 3 19l1-4L14.7 3.3z"/><path d="M13 5l3 3"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-xl mb-2">Paint Correction</h3>
+        <p class="text-muted text-sm leading-relaxed flex-1">Professional multi-stage paint refinement for customers looking to restore true gloss and clarity.</p>
+        <div class="mt-6 pt-6 border-t border-line flex items-center justify-between">
+          <div>
+            <span class="text-xs text-muted uppercase tracking-wide">Starting at</span>
+            <p class="font-heading font-extrabold text-2xl text-text">$399</p>
+          </div>
+          <button data-service="Paint Correction" class="service-cta w-11 h-11 rounded-full border border-line group-hover:border-gold group-hover:bg-gold group-hover:text-ink flex items-center justify-center transition-colors" aria-label="Book Paint Correction">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Ceramic Coating -->
+      <article class="reveal reveal-delay-1 card-hover group relative rounded-3xl border border-line bg-surface p-8 flex flex-col">
+        <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.8-3 8.4-7 9-4-.6-7-4.2-7-9V6l7-3z"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-xl mb-2">Ceramic Coating</h3>
+        <p class="text-muted text-sm leading-relaxed flex-1">Long-term paint protection with enhanced gloss, chemical resistance, and years of easier maintenance.</p>
+        <div class="mt-6 pt-6 border-t border-line flex items-center justify-between">
+          <div>
+            <span class="text-xs text-muted uppercase tracking-wide">Starting at</span>
+            <p class="font-heading font-extrabold text-2xl text-text">$899</p>
+          </div>
+          <button data-service="Ceramic Coating" class="service-cta w-11 h-11 rounded-full border border-line group-hover:border-gold group-hover:bg-gold group-hover:text-ink flex items-center justify-center transition-colors" aria-label="Book Ceramic Coating">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Not sure -->
+      <article class="reveal reveal-delay-2 rounded-3xl border border-dashed border-line p-8 flex flex-col items-start justify-center bg-surface/30">
+        <h3 class="font-heading font-bold text-xl mb-2">Not Sure What You Need?</h3>
+        <p class="text-muted text-sm leading-relaxed mb-6">Tell us about your vehicle and we'll recommend the right package for your budget and goals.</p>
+        <button data-service="" class="service-cta font-heading font-bold text-sm tracking-wide px-6 py-3.5 rounded-full border border-white/25 hover:border-gold hover:text-gold transition-colors">
+          TALK TO US
+        </button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section id="transformations" class="py-24 sm:py-32 bg-surface/40 border-y border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-16">
+      <p class="eyebrow text-xs font-semibold text-gold uppercase mb-4">The Difference Is Obvious</p>
+      <h2 class="font-heading font-extrabold text-4xl sm:text-5xl leading-tight text-balance">See The Transformation</h2>
+      <p class="mt-5 text-muted text-lg leading-relaxed">Drag the slider on each photo to compare before and after. Results shown are illustrative examples for demonstration.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- BA 1 -->
+      <div class="reveal">
+        <div class="ba-wrap rounded-3xl aspect-[4/5] border border-line fallback-bg" data-ba>
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover ba-before" style="filter:grayscale(0.55) contrast(0.8) brightness(0.68) sepia(0.18)" onerror="this.style.opacity=0">
+          <div class="ba-after" style="width:50%">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover" style="width:200%;max-width:none" onerror="this.style.opacity=0">
+          </div>
+          <div class="ba-handle" style="left:50%"></div>
+          <div class="ba-knob" style="left:50%">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08080a" stroke-width="2.5" stroke-linecap="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
+          </div>
+          <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Drag to compare before and after: interior detail">
+          <span class="absolute top-4 left-4 text-[11px] font-heading font-bold tracking-widest uppercase bg-ink/70 backdrop-blur px-2.5 py-1 rounded-full">Before</span>
+          <span class="absolute top-4 right-4 text-[11px] font-heading font-bold tracking-widest uppercase bg-gold text-ink px-2.5 py-1 rounded-full">After</span>
+        </div>
+        <p class="mt-4 font-heading font-semibold">Interior Deep Clean &amp; Restoration</p>
+        <p class="text-sm text-muted">2021 Sedan — Full interior detail</p>
+      </div>
+
+      <!-- BA 2 -->
+      <div class="reveal reveal-delay-1">
+        <div class="ba-wrap rounded-3xl aspect-[4/5] border border-line fallback-bg" data-ba>
+          <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover ba-before" style="filter:grayscale(0.55) contrast(0.8) brightness(0.68) sepia(0.18)" onerror="this.style.opacity=0">
+          <div class="ba-after" style="width:50%">
+            <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover" style="width:200%;max-width:none" onerror="this.style.opacity=0">
+          </div>
+          <div class="ba-handle" style="left:50%"></div>
+          <div class="ba-knob" style="left:50%">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08080a" stroke-width="2.5" stroke-linecap="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
+          </div>
+          <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Drag to compare before and after: exterior paint detail">
+          <span class="absolute top-4 left-4 text-[11px] font-heading font-bold tracking-widest uppercase bg-ink/70 backdrop-blur px-2.5 py-1 rounded-full">Before</span>
+          <span class="absolute top-4 right-4 text-[11px] font-heading font-bold tracking-widest uppercase bg-gold text-ink px-2.5 py-1 rounded-full">After</span>
+        </div>
+        <p class="mt-4 font-heading font-semibold">Full Exterior Detail &amp; Paint Enhancement</p>
+        <p class="text-sm text-muted">Coupe — Full detail package</p>
+      </div>
+
+      <!-- BA 3 -->
+      <div class="reveal reveal-delay-2">
+        <div class="ba-wrap rounded-3xl aspect-[4/5] border border-line fallback-bg" data-ba>
+          <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover ba-before" style="filter:grayscale(0.55) contrast(0.8) brightness(0.68) sepia(0.18)" onerror="this.style.opacity=0">
+          <div class="ba-after" style="width:50%">
+            <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover" style="width:200%;max-width:none" onerror="this.style.opacity=0">
+          </div>
+          <div class="ba-handle" style="left:50%"></div>
+          <div class="ba-knob" style="left:50%">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08080a" stroke-width="2.5" stroke-linecap="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
+          </div>
+          <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Drag to compare before and after: wheel and paint correction">
+          <span class="absolute top-4 left-4 text-[11px] font-heading font-bold tracking-widest uppercase bg-ink/70 backdrop-blur px-2.5 py-1 rounded-full">Before</span>
+          <span class="absolute top-4 right-4 text-[11px] font-heading font-bold tracking-widest uppercase bg-gold text-ink px-2.5 py-1 rounded-full">After</span>
+        </div>
+        <p class="mt-4 font-heading font-semibold">Wheel, Tire &amp; Paint Correction</p>
+        <p class="text-sm text-muted">Truck — Paint correction package</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY APEX ============ -->
+<section class="py-24 sm:py-32">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-16">
+      <p class="eyebrow text-xs font-semibold text-gold uppercase mb-4">Why Apex</p>
+      <h2 class="font-heading font-extrabold text-4xl sm:text-5xl leading-tight text-balance">Standards Most Shops Skip</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line rounded-3xl overflow-hidden border border-line">
+      <div class="reveal bg-ink p-8 sm:p-9">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="mb-6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <h3 class="font-heading font-bold text-lg mb-2">Attention To Detail</h3>
+        <p class="text-sm text-muted leading-relaxed">Every vehicle receives meticulous, panel-by-panel attention — not a rushed once-over.</p>
+      </div>
+      <div class="reveal reveal-delay-1 bg-ink p-8 sm:p-9">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="mb-6"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6l8-4z"/></svg>
+        <h3 class="font-heading font-bold text-lg mb-2">Premium Products</h3>
+        <p class="text-sm text-muted leading-relaxed">Professional-grade chemicals, coatings, and equipment matched to your vehicle's finish.</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-ink p-8 sm:p-9">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="mb-6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+        <h3 class="font-heading font-bold text-lg mb-2">Convenient Booking</h3>
+        <p class="text-sm text-muted leading-relaxed">Simple online scheduling, mobile or in-shop, with confirmation within 24 hours.</p>
+      </div>
+      <div class="reveal reveal-delay-3 bg-ink p-8 sm:p-9">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="mb-6"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        <h3 class="font-heading font-bold text-lg mb-2">Results That Speak</h3>
+        <p class="text-sm text-muted leading-relaxed">Our gallery and reviews reflect the transformations we deliver, visit after visit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="py-24 sm:py-32 bg-surface/40 border-y border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-16">
+      <p class="eyebrow text-xs font-semibold text-gold uppercase mb-4">Portfolio</p>
+      <h2 class="font-heading font-extrabold text-4xl sm:text-5xl leading-tight text-balance">A Closer Look At Our Work</h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 auto-rows-[160px] sm:auto-rows-[220px]">
+      <figure class="reveal img-zoom-wrap relative row-span-2 col-span-2 md:col-span-2 rounded-2xl overflow-hidden border border-line fallback-bg group">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Detailed sports car with glossy finish parked on an open road" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+        <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-ink/90 to-transparent text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">Signature Full Detail</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-1 img-zoom-wrap relative rounded-2xl overflow-hidden border border-line fallback-bg group">
+        <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Close-up of a freshly detailed wheel and tire" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+        <figcaption class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ink/90 to-transparent text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">Wheel &amp; Tire Detail</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-2 img-zoom-wrap relative rounded-2xl overflow-hidden border border-line fallback-bg group">
+        <img src="https://images.unsplash.com/photo-1519245659620-e859806a8d3b?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Sports car exterior with a mirror-like paint finish" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+        <figcaption class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ink/90 to-transparent text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">Paint Correction Finish</figcaption>
+      </figure>
+
+      <figure class="reveal img-zoom-wrap relative rounded-2xl overflow-hidden border border-line fallback-bg group">
+        <img src="https://images.unsplash.com/photo-1571127236794-81c0bbfe1ce3?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Clean leather car interior after a detail service" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+        <figcaption class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ink/90 to-transparent text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">Interior Restoration</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-1 img-zoom-wrap relative row-span-2 rounded-2xl overflow-hidden border border-line fallback-bg group">
+        <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Black luxury car finished with deep gloss detail at night" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+        <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-ink/90 to-transparent text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">Ceramic Coating Gloss</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-2 img-zoom-wrap relative rounded-2xl overflow-hidden border border-line fallback-bg group">
+        <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Close-up of polished alloy wheel detail" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+        <figcaption class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ink/90 to-transparent text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">Alloy Polish</figcaption>
+      </figure>
+
+      <figure class="reveal img-zoom-wrap relative rounded-2xl overflow-hidden border border-line fallback-bg group">
+        <img src="https://images.unsplash.com/photo-1620891549027-942fdc95d3f5?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Detailing technician applying product to a car surface" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+        <figcaption class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ink/90 to-transparent text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">Hand Application</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-1 img-zoom-wrap relative col-span-2 rounded-2xl overflow-hidden border border-line fallback-bg group">
+        <img src="https://images.unsplash.com/photo-1600661653561-629509216228?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Freshly detailed vehicle exterior in natural light" loading="lazy" class="img-zoom absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+        <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-ink/90 to-transparent text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">Studio-Level Finish</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews" class="py-24 sm:py-32">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mb-16">
+      <p class="eyebrow text-xs font-semibold text-gold uppercase mb-4">Reviews</p>
+      <h2 class="font-heading font-extrabold text-4xl sm:text-5xl leading-tight text-balance">What Drivers Are Saying</h2>
+      <p class="mt-5 text-muted text-sm">Example testimonials shown for demonstration purposes.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Review 1 -->
+      <figure class="reveal rounded-3xl border border-line bg-surface p-7 flex flex-col">
+        <div class="flex items-center gap-1 mb-4" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+        </div>
+        <blockquote class="text-text/90 leading-relaxed flex-1">"Booked the full detail before selling my car and it looked better than the day I bought it. Interior smelled brand new."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 pt-6 border-t border-line">
+          <span class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 text-gold font-heading font-bold text-sm flex items-center justify-center">MT</span>
+          <span>
+            <span class="block text-sm font-semibold">Marcus T.</span>
+            <span class="block text-xs text-muted">2022 Tesla Model Y · Demo testimonial</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- Review 2 -->
+      <figure class="reveal reveal-delay-1 rounded-3xl border border-line bg-surface p-7 flex flex-col">
+        <div class="flex items-center gap-1 mb-4" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+        </div>
+        <blockquote class="text-text/90 leading-relaxed flex-1">"The ceramic coating has been a game changer. Water just sheets right off and it still looks freshly waxed months later."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 pt-6 border-t border-line">
+          <span class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 text-gold font-heading font-bold text-sm flex items-center justify-center">JR</span>
+          <span>
+            <span class="block text-sm font-semibold">Jennifer R.</span>
+            <span class="block text-xs text-muted">2020 Range Rover Sport · Demo testimonial</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- Review 3 -->
+      <figure class="reveal reveal-delay-2 rounded-3xl border border-line bg-surface p-7 flex flex-col">
+        <div class="flex items-center gap-1 mb-4" aria-label="4 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.5"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+        </div>
+        <blockquote class="text-text/90 leading-relaxed flex-1">"Paint correction removed swirl marks I thought were permanent. Small delay getting scheduled but the results were worth it."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 pt-6 border-t border-line">
+          <span class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 text-gold font-heading font-bold text-sm flex items-center justify-center">DK</span>
+          <span>
+            <span class="block text-sm font-semibold">David K.</span>
+            <span class="block text-xs text-muted">2019 BMW M3 · Demo testimonial</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- Review 4 -->
+      <figure class="reveal rounded-3xl border border-line bg-surface p-7 flex flex-col">
+        <div class="flex items-center gap-1 mb-4" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+        </div>
+        <blockquote class="text-text/90 leading-relaxed flex-1">"Three kids and a dog later, my interior looked hopeless. Apex brought it back from the dead. Genuinely impressed."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 pt-6 border-t border-line">
+          <span class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 text-gold font-heading font-bold text-sm flex items-center justify-center">PS</span>
+          <span>
+            <span class="block text-sm font-semibold">Priya S.</span>
+            <span class="block text-xs text-muted">2023 Honda CR-V · Demo testimonial</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- Review 5 -->
+      <figure class="reveal reveal-delay-1 rounded-3xl border border-line bg-surface p-7 flex flex-col">
+        <div class="flex items-center gap-1 mb-4" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+        </div>
+        <blockquote class="text-text/90 leading-relaxed flex-1">"These guys treat every truck like it's a supercar. Attention to detail on the wheels and undercarriage was next level."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 pt-6 border-t border-line">
+          <span class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 text-gold font-heading font-bold text-sm flex items-center justify-center">CM</span>
+          <span>
+            <span class="block text-sm font-semibold">Carlos M.</span>
+            <span class="block text-xs text-muted">2021 Ford F-150 · Demo testimonial</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- Review 6 -->
+      <figure class="reveal reveal-delay-2 rounded-3xl border border-line bg-surface p-7 flex flex-col">
+        <div class="flex items-center gap-1 mb-4" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 2l2.9 6.1L21 9l-4.5 4.4L17.8 20 12 16.8 6.2 20l1.3-6.6L3 9l6.1-.9L12 2z"/></svg>
+        </div>
+        <blockquote class="text-text/90 leading-relaxed flex-1">"Easy to book, showed up on time, and the car came back looking showroom-fresh. Already scheduled my next appointment."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 pt-6 border-t border-line">
+          <span class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 text-gold font-heading font-bold text-sm flex items-center justify-center">AW</span>
+          <span>
+            <span class="block text-sm font-semibold">Alyssa W.</span>
+            <span class="block text-xs text-muted">2018 Audi A4 · Demo testimonial</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING CTA + FORM ============ -->
+<section id="booking" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute inset-0 bg-gradient-to-b from-surface/60 to-ink"></div>
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-gold/10 blur-[120px]"></div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
+    <p class="reveal eyebrow text-xs font-semibold text-gold uppercase mb-4">Booking</p>
+    <h2 class="reveal reveal-delay-1 font-heading font-extrabold text-4xl sm:text-6xl leading-tight text-balance">Ready For A Cleaner Car?</h2>
+    <p class="reveal reveal-delay-2 mt-5 text-muted text-lg max-w-xl mx-auto">Choose your service and request your appointment. We'll confirm your date and time within 24 hours.</p>
+    <a href="#booking-form" class="reveal reveal-delay-3 btn-gold inline-flex items-center gap-2 font-heading font-bold tracking-wide px-8 py-4 rounded-full mt-8 transition-colors">
+      REQUEST A BOOKING
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+
+  <div id="booking-form" class="reveal max-w-3xl mx-auto mt-16 px-5 sm:px-8">
+    <div class="rounded-[2rem] border border-line bg-surface p-6 sm:p-10">
+
+      <!-- success state -->
+      <div id="form-success" class="hidden text-center py-10">
+        <div class="mx-auto w-16 h-16 rounded-full bg-gold/15 border border-gold/30 flex items-center justify-center mb-6">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-2xl mb-2">Request Received</h3>
+        <p class="text-muted max-w-sm mx-auto">Thanks — a member of the Apex team will reach out within 24 hours to confirm your appointment details.</p>
+        <button id="form-reset" type="button" class="mt-8 font-heading font-bold text-sm tracking-wide px-6 py-3 rounded-full border border-white/25 hover:border-gold hover:text-gold transition-colors">BOOK ANOTHER VEHICLE</button>
+      </div>
+
+      <form id="booking-form-el" novalidate>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="f-name" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-2">Full Name*</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name" class="w-full bg-surface2 border border-line rounded-xl px-4 py-3.5 text-text placeholder:text-muted/60 focus:border-gold focus:ring-0 transition-colors" placeholder="Jordan Ellis">
+          </div>
+          <div>
+            <label for="f-phone" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-2">Phone*</label>
+            <input id="f-phone" name="phone" type="tel" required autocomplete="tel" class="w-full bg-surface2 border border-line rounded-xl px-4 py-3.5 text-text placeholder:text-muted/60 focus:border-gold focus:ring-0 transition-colors" placeholder="(555) 010-2847">
+          </div>
+          <div>
+            <label for="f-email" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-2">Email*</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" class="w-full bg-surface2 border border-line rounded-xl px-4 py-3.5 text-text placeholder:text-muted/60 focus:border-gold focus:ring-0 transition-colors" placeholder="you@email.com">
+          </div>
+          <div>
+            <label for="f-vehicle" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-2">Vehicle*</label>
+            <input id="f-vehicle" name="vehicle" type="text" required class="w-full bg-surface2 border border-line rounded-xl px-4 py-3.5 text-text placeholder:text-muted/60 focus:border-gold focus:ring-0 transition-colors" placeholder="Year, Make &amp; Model">
+          </div>
+          <div>
+            <label for="f-service" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-2">Service*</label>
+            <select id="f-service" name="service" required class="w-full bg-surface2 border border-line rounded-xl px-4 py-3.5 text-text focus:border-gold focus:ring-0 transition-colors">
+              <option value="" disabled selected>Select a service</option>
+              <option>Interior Detail</option>
+              <option>Exterior Detail</option>
+              <option>Full Detail</option>
+              <option>Paint Correction</option>
+              <option>Ceramic Coating</option>
+              <option>Not Sure — Recommend For Me</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-date" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-2">Preferred Date*</label>
+            <input id="f-date" name="date" type="date" required class="w-full bg-surface2 border border-line rounded-xl px-4 py-3.5 text-text focus:border-gold focus:ring-0 transition-colors">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-time" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-2">Preferred Time*</label>
+            <select id="f-time" name="time" required class="w-full bg-surface2 border border-line rounded-xl px-4 py-3.5 text-text focus:border-gold focus:ring-0 transition-colors">
+              <option value="" disabled selected>Select a time window</option>
+              <option>Morning (8am – 11am)</option>
+              <option>Midday (11am – 2pm)</option>
+              <option>Afternoon (2pm – 5pm)</option>
+              <option>Evening (5pm – 7pm)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-notes" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-2">Additional Details</label>
+            <textarea id="f-notes" name="notes" rows="4" class="w-full bg-surface2 border border-line rounded-xl px-4 py-3.5 text-text placeholder:text-muted/60 focus:border-gold focus:ring-0 transition-colors resize-none" placeholder="Stains, pet hair, mobile location, anything else we should know..."></textarea>
+          </div>
+        </div>
+
+        <p id="form-error" class="hidden mt-5 text-sm text-red-400">Please fill out all required fields before submitting.</p>
+
+        <button type="submit" class="btn-gold w-full sm:w-auto mt-8 font-heading font-bold tracking-wide px-10 py-4 rounded-full inline-flex items-center justify-center gap-2 transition-colors">
+          REQUEST A BOOKING
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="mt-4 text-xs text-muted">This is a demo booking form — submissions are not sent or stored.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-24 sm:py-32 border-t border-line">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+    <div class="reveal text-center mb-14">
+      <p class="eyebrow text-xs font-semibold text-gold uppercase mb-4">FAQ</p>
+      <h2 class="font-heading font-extrabold text-4xl sm:text-5xl leading-tight">Common Questions</h2>
+    </div>
+
+    <div class="reveal space-y-3">
+      <details class="group rounded-2xl border border-line bg-surface px-6 py-1" open>
+        <summary class="flex items-center justify-between gap-4 py-5 font-heading font-semibold">
+          How long does a detail take?
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-line flex items-center justify-center transition-transform duration-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p class="text-muted text-sm leading-relaxed pb-6">Most interior or exterior details take 2–3 hours. A full detail typically runs 4–6 hours, and paint correction or ceramic coating can take a full day depending on your vehicle's condition. We'll give you an accurate estimate when you book.</p>
+      </details>
+
+      <details class="group rounded-2xl border border-line bg-surface px-6 py-1">
+        <summary class="flex items-center justify-between gap-4 py-5 font-heading font-semibold">
+          Do I need to provide anything?
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-line flex items-center justify-center transition-transform duration-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p class="text-muted text-sm leading-relaxed pb-6">No — we bring everything: professional-grade products, tools, and equipment. Just have your vehicle accessible at the scheduled time and location.</p>
+      </details>
+
+      <details class="group rounded-2xl border border-line bg-surface px-6 py-1">
+        <summary class="flex items-center justify-between gap-4 py-5 font-heading font-semibold">
+          Do you come to the customer?
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-line flex items-center justify-center transition-transform duration-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p class="text-muted text-sm leading-relaxed pb-6">Yes — we offer mobile detailing at your home or office, as well as appointments at our shop. Let us know your preference when booking.</p>
+      </details>
+
+      <details class="group rounded-2xl border border-line bg-surface px-6 py-1">
+        <summary class="flex items-center justify-between gap-4 py-5 font-heading font-semibold">
+          How often should I detail my vehicle?
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-line flex items-center justify-center transition-transform duration-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p class="text-muted text-sm leading-relaxed pb-6">For most daily drivers, we recommend a full detail every 3–4 months with maintenance washes in between. Vehicles with ceramic coating can stretch that interval even further.</p>
+      </details>
+
+      <details class="group rounded-2xl border border-line bg-surface px-6 py-1">
+        <summary class="flex items-center justify-between gap-4 py-5 font-heading font-semibold">
+          What vehicles do you service?
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-line flex items-center justify-center transition-transform duration-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p class="text-muted text-sm leading-relaxed pb-6">Sedans, trucks, SUVs, and luxury or exotic vehicles — we tailor our approach and products to your specific paint, interior materials, and vehicle size.</p>
+      </details>
+
+      <details class="group rounded-2xl border border-line bg-surface px-6 py-1">
+        <summary class="flex items-center justify-between gap-4 py-5 font-heading font-semibold">
+          How do I book?
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-line flex items-center justify-center transition-transform duration-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p class="text-muted text-sm leading-relaxed pb-6">Fill out the booking form with your vehicle details and preferred date and time, and our team will confirm your appointment within 24 hours.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact" class="border-t border-line pt-20 pb-28 lg:pb-16">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div class="lg:col-span-1">
+        <a href="#top" class="flex items-center gap-2.5 mb-5">
+          <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M50 12 L86 76 H14 Z" stroke="#C9A24B" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M50 40 L68 76 H32 Z" fill="#C9A24B"/>
+          </svg>
+          <span class="font-heading font-extrabold text-lg">APEX<span class="text-gold">.</span></span>
+        </a>
+        <p class="text-sm text-muted leading-relaxed max-w-xs">Premium mobile and in-shop auto detailing — interior, exterior, paint correction, and ceramic coating, by appointment.</p>
+        <a href="#" class="mt-6 inline-flex items-center justify-center w-10 h-10 rounded-full border border-line text-muted hover:text-gold hover:border-gold/50 transition-colors" aria-label="Apex Auto Detailing on Instagram (placeholder link)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+
+      <div>
+        <h3 class="font-heading font-semibold text-sm uppercase tracking-wide text-muted mb-5">Explore</h3>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#services" class="fill-underline hover:text-gold transition-colors">Services</a></li>
+          <li><a href="#gallery" class="fill-underline hover:text-gold transition-colors">Gallery</a></li>
+          <li><a href="#reviews" class="fill-underline hover:text-gold transition-colors">Reviews</a></li>
+          <li><a href="#faq" class="fill-underline hover:text-gold transition-colors">FAQ</a></li>
+          <li><a href="#contact" class="fill-underline hover:text-gold transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-heading font-semibold text-sm uppercase tracking-wide text-muted mb-5">Contact</h3>
+        <ul class="space-y-3 text-sm text-muted">
+          <li><a href="tel:+15550102847" class="hover:text-text transition-colors">(555) 010-2847</a></li>
+          <li>Serving the Greater Metro Area</li>
+          <li>Mon – Sat: 8:00am – 6:00pm</li>
+          <li>Sun: By Appointment</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <h3 class="font-heading font-bold text-lg mb-2">Ready to book?</h3>
+        <p class="text-sm text-muted mb-5">Request your appointment in under two minutes.</p>
+        <a href="#booking" class="btn-gold block text-center font-heading font-bold text-sm tracking-wide px-5 py-3.5 rounded-full transition-colors">BOOK YOUR DETAIL</a>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted">
+      <p>&copy; <span id="year"></span> Apex Auto Detailing. All rights reserved.</p>
+      <p>Fictional business &amp; concept website built as a design demonstration.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE CTA ============ -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-ink/95 backdrop-blur-xl border-t border-line px-4 py-3 flex items-center gap-3" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+  <a href="tel:+15550102847" class="flex-1 inline-flex items-center justify-center gap-2 border border-white/25 rounded-full py-3 font-heading font-bold text-sm" aria-label="Call Apex Auto Detailing">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.68 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0122 16.92z"/></svg>
+    Call
+  </a>
+  <a href="#booking" class="flex-[2] btn-gold inline-flex items-center justify-center gap-2 rounded-full py-3 font-heading font-bold text-sm transition-colors">BOOK NOW</a>
+</div>
+
+<script>
+  // header solid-on-scroll
+  const header = document.getElementById('site-header');
+  const onScroll = () => {
+    if (window.scrollY > 24) {
+      header.classList.add('bg-ink/90', 'backdrop-blur-xl', 'border-line');
+    } else {
+      header.classList.remove('bg-ink/90', 'backdrop-blur-xl', 'border-line');
+    }
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconMenu = document.getElementById('icon-menu');
+  const iconClose = document.getElementById('icon-close');
+  function closeMenu() {
+    mobileMenu.classList.add('invisible', 'opacity-0');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    iconMenu.classList.remove('hidden');
+    iconClose.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  function openMenu() {
+    mobileMenu.classList.remove('invisible', 'opacity-0');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    iconMenu.classList.add('hidden');
+    iconClose.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.contains('invisible') ? openMenu() : closeMenu();
+  });
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', closeMenu));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+  // safety net: guarantee content is visible even if the observer misses an element
+  setTimeout(() => revealEls.forEach(el => el.classList.add('in-view')), 4000);
+
+  // stat count-up
+  const statEls = document.querySelectorAll('.stat-num');
+  const countIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      countIo.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  statEls.forEach(el => countIo.observe(el));
+
+  // before / after sliders
+  document.querySelectorAll('[data-ba]').forEach(wrap => {
+    const range = wrap.querySelector('.ba-range');
+    const after = wrap.querySelector('.ba-after');
+    const handle = wrap.querySelector('.ba-handle');
+    const knob = wrap.querySelector('.ba-knob');
+    range.addEventListener('input', () => {
+      const v = range.value + '%';
+      after.style.width = v;
+      handle.style.left = v;
+      knob.style.left = v;
+    });
+  });
+
+  // service card CTA -> prefill booking form
+  document.querySelectorAll('.service-cta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const service = btn.dataset.service;
+      const select = document.getElementById('f-service');
+      if (service) {
+        [...select.options].forEach(o => { if (o.value === service) select.value = service; });
+      }
+      document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 500);
+    });
+  });
+
+  // booking form submit (frontend-only demo)
+  const form = document.getElementById('booking-form-el');
+  const formError = document.getElementById('form-error');
+  const formSuccess = document.getElementById('form-success');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      formError.classList.remove('hidden');
+      form.reportValidity();
+      return;
+    }
+    formError.classList.add('hidden');
+    form.classList.add('hidden');
+    formSuccess.classList.remove('hidden');
+    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('form-reset').addEventListener('click', () => {
+    form.reset();
+    formSuccess.classList.add('hidden');
+    form.classList.remove('hidden');
+  });
+
+  // footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
