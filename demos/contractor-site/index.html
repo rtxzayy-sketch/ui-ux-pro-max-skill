@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#C24608">
+<meta property="og:title" content="Northgate Contracting">
+<meta property="og:description" content="Demo website for a general contractor — built by RTO ZAY.">
+<meta property="og:type" content="website">
+<title>Northgate Contracting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,300..800;1,400&family=Roboto+Mono:wght@400;500;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Demo website for a general contractor — built by RTO ZAY.">
+
+<style>
+/* ==========================================================================
+   Northgate Contracting — demo site
+   Built by RTO ZAY
+
+   The visual system is a contractor's drawing: a faint drafting grid, ink on
+   concrete, dimension lines with tick marks doing the structural work that a
+   decorative divider would otherwise do badly. One bold colour — safety
+   orange — and it is spent only on things you can act on.
+   ========================================================================== */
+
+:root {
+  /* Concrete and steel. The neutrals carry a blue bias toward the blueprint
+     so they read as chosen rather than as a default mid-grey. */
+  --ground:      #F4F3F1;
+  --surface:     #FFFFFF;
+  --surface-2:   #EAE7E2;
+  --ink:         #15181B;
+  --ink-2:       #414A52;
+  --ink-3:       #646D74;
+  --line:        #D8D4CE;
+  --line-strong: #B9B3AA;
+  --blueprint:   #1D4E77;
+  /* Three oranges, because one cannot be legible everywhere.
+     --safety is the brand: display type, fills, rules, icons — all either
+     large or not text at all, where 3:1 is the bar and it clears it.
+     --safety-ui backs buttons carrying small white text, and --safety-text
+     is for small orange words on a pale ground. Both clear 4.5:1. Splitting
+     them keeps the brand colour bright instead of dulling all of it to suit
+     its least forgiving use. */
+  --safety:      #E8590C;
+  --safety-ui:   #C24608;
+  --safety-text: #B94207;
+  --on-safety:   #FFFFFF;
+  --grid:        rgba(29, 78, 119, .07);
+  --shadow:      0 1px 2px rgba(21,24,27,.06), 0 8px 24px -12px rgba(21,24,27,.18);
+
+  --step--1: clamp(.78rem, .76rem + .1vw, .84rem);
+  --step-0:  clamp(1rem, .97rem + .16vw, 1.09rem);
+  --step-1:  clamp(1.2rem, 1.13rem + .35vw, 1.45rem);
+  --step-2:  clamp(1.5rem, 1.35rem + .72vw, 2rem);
+  --step-3:  clamp(2.1rem, 1.7rem + 1.9vw, 3.4rem);
+  --step-4:  clamp(2.9rem, 2rem + 4.2vw, 6rem);
+
+  --gutter: clamp(1.15rem, .7rem + 2.2vw, 3rem);
+  --bay: clamp(3.5rem, 2.2rem + 5vw, 7rem);
+  --measure: 62ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:      #0E1114;
+    --surface:     #161A1E;
+    --surface-2:   #1F252B;
+    --ink:         #F1F0EE;
+    --ink-2:       #B6BEC6;
+    --ink-3:       #8B949D;
+    --line:        #2A3138;
+    --line-strong: #3B444D;
+    --blueprint:   #6BA5D6;
+    --safety:      #FF7A33;
+    --safety-ui:   #FF7A33;
+    --safety-text: #FF7A33;
+    --on-safety:   #17130F;
+    --grid:        rgba(107, 165, 214, .09);
+    --shadow:      0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:      #0E1114;
+  --surface:     #161A1E;
+  --surface-2:   #1F252B;
+  --ink:         #F1F0EE;
+  --ink-2:       #B6BEC6;
+  --ink-3:       #8B949D;
+  --line:        #2A3138;
+  --line-strong: #3B444D;
+  --blueprint:   #6BA5D6;
+  --safety:      #FF7A33;
+  --safety-ui:   #FF7A33;
+  --safety-text: #FF7A33;
+  --on-safety:   #17130F;
+  --grid:        rgba(107, 165, 214, .09);
+  --shadow:      0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: "Bebas Neue", "Haettenschweiler", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  letter-spacing: .012em;
+  line-height: .94;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.mono {
+  font-family: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+a { color: inherit; }
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--safety);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: min(1180px, 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+
+/* --- The drafting annotation. An uppercase mono label with a rule and a tick,
+       used wherever a section needs naming. It is the same object every time,
+       which is what makes it read as a system rather than as decoration. --- */
+.annot {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+}
+.annot::before {
+  content: "";
+  width: 2rem;
+  height: 7px;
+  border-left: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: .75;
+  flex: none;
+}
+
+/* ============================ Top bar =================================== */
+.topbar {
+  background: var(--ink);
+  color: var(--ground);
+  font-size: var(--step--1);
+}
+.topbar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.2rem;
+  padding-block: .55rem;
+}
+.topbar .tag {
+  font-family: "Roboto Mono", monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+.byline {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: "Roboto Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ground);
+}
+.byline b {
+  background: var(--safety-ui);
+  color: var(--on-safety);
+  padding: .18rem .5rem .1rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+
+/* ============================ Header ==================================== */
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.head .wrap {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: .8rem;
+}
+.logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; }
+.logo .mark {
+  width: 38px; height: 38px; flex: none;
+  background: var(--safety-ui);
+  display: grid; place-items: center;
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 50% 100%, 0 74%);
+}
+.logo .mark span {
+  font-family: "Bebas Neue", sans-serif;
+  color: var(--on-safety);
+  font-size: 1.25rem;
+  line-height: 1;
+  padding-bottom: .35rem;
+}
+.logo .name { font-family: "Bebas Neue", sans-serif; font-size: 1.5rem; line-height: .9; letter-spacing: .02em; }
+.logo .sub {
+  font-family: "Roboto Mono", monospace;
+  font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3);
+}
+.nav { display: none; gap: clamp(1rem, 2vw, 1.9rem); }
+.nav a {
+  text-decoration: none;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding-block: .3rem;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--ink); border-bottom-color: var(--safety-ui); }
+@media (min-width: 940px) { .nav { display: flex; } }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .8rem 1.35rem;
+  font-weight: 700;
+  font-size: var(--step--1);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform .12s ease, background .16s ease, color .16s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--safety-ui); color: var(--on-safety); }
+.btn-primary:hover { background: color-mix(in srgb, var(--safety-ui) 86%, #000); }
+.btn-ghost { border-color: var(--line-strong); color: var(--ink); background: transparent; }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-lg { padding: 1.05rem 1.9rem; font-size: var(--step-0); }
+.head .btn { display: none; }
+@media (min-width: 640px) { .head .btn { display: inline-flex; } }
+
+/* ============================ Hero ====================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 1.5rem + 7vw, 7rem) var(--bay);
+  border-bottom: 1px solid var(--line);
+}
+/* The drafting grid. Two layers so the majors read heavier than the minors,
+   the way a real sheet does. */
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  mask-image: radial-gradient(120% 90% at 20% 0%, #000 35%, transparent 78%);
+  pointer-events: none;
+}
+.hero .wrap { position: relative; }
+.hero-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+@media (min-width: 1000px) { .hero-grid { grid-template-columns: 1fr 1.12fr; align-items: center; } }
+
+.hero h1 {
+  font-size: var(--step-4);
+  margin-block: 1.1rem .2rem;
+  max-width: 15ch;
+}
+.hero h1 em { font-style: normal; color: var(--safety); }
+
+/* A dimension line: the measurement of the headline, annotated like a plan. */
+.dimline {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: 1.1rem;
+  color: var(--blueprint);
+  font-family: "Roboto Mono", monospace;
+  font-size: var(--step--1);
+  letter-spacing: .1em;
+  opacity: .85;
+}
+.dimline .rule { flex: 1; height: 9px; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; position: relative; }
+.dimline .rule::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid currentColor; }
+
+.lede { font-size: var(--step-1); color: var(--ink-2); max-width: 46ch; margin: 1.6rem 0 0; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem .6rem; margin-top: 2.2rem; list-style: none; padding: 0; }
+.chips li {
+  font-family: "Roboto Mono", monospace;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: .42rem .7rem;
+  display: inline-flex; align-items: center; gap: .45rem;
+}
+.chips svg { color: var(--safety); flex: none; }
+
+/* ============================ Stats ===================================== */
+.stats { border-bottom: 1px solid var(--line); background: var(--surface); }
+.stats .wrap { display: grid; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 800px) { .stats .wrap { grid-template-columns: repeat(4, 1fr); } }
+.stat { padding: clamp(1.5rem, 3vw, 2.4rem) 0; border-right: 1px solid var(--line); padding-right: 1rem; }
+.stat:nth-child(2) { border-right: 0; }
+.stat:nth-child(3), .stat:nth-child(4) { border-top: 1px solid var(--line); }
+@media (min-width: 800px) {
+  .stat:nth-child(2) { border-right: 1px solid var(--line); }
+  .stat:nth-child(3), .stat:nth-child(4) { border-top: 0; }
+  .stat:last-child { border-right: 0; }
+}
+.stat .num { font-family: "Bebas Neue", sans-serif; font-size: var(--step-3); line-height: 1; color: var(--ink); }
+.stat .num span { color: var(--safety); }
+.stat .cap {
+  font-family: "Roboto Mono", monospace; font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-3); margin-top: .45rem;
+}
+
+/* ============================ Sections ================================== */
+section { scroll-margin-top: 80px; }
+.bay { padding-block: var(--bay); }
+.bay + .bay { border-top: 1px solid var(--line); }
+.sec-head { max-width: var(--measure); margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+.sec-head h2 { font-size: var(--step-3); margin-top: 1rem; }
+.sec-head p { color: var(--ink-2); margin: .9rem 0 0; }
+
+/* --- Services: a spec sheet, not a card deck --------------------------- */
+.services { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+@media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .services { grid-template-columns: repeat(3, 1fr); } }
+.svc {
+  background: var(--surface);
+  padding: clamp(1.5rem, 3vw, 2.1rem);
+  display: flex; flex-direction: column; gap: .7rem;
+  position: relative;
+  transition: background .18s ease;
+}
+.svc:hover { background: var(--surface-2); }
+.svc .no {
+  font-family: "Roboto Mono", monospace; font-size: .68rem; letter-spacing: .16em;
+  color: var(--ink-3);
+}
+.svc .ico { color: var(--safety); }
+.svc h3 { font-size: var(--step-2); }
+.svc p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+.svc .from {
+  margin-top: auto; padding-top: .9rem; border-top: 1px dashed var(--line-strong);
+  font-family: "Roboto Mono", monospace; font-size: .74rem; letter-spacing: .06em; color: var(--ink-3);
+}
+.svc .from b { color: var(--ink); font-weight: 600; }
+
+/* --- Before / after ----------------------------------------------------- */
+.ba-shell { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+@media (min-width: 980px) { .ba-shell { grid-template-columns: 1fr .8fr; align-items: center; } }
+.ba {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow);
+}
+.ba svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ba .after { clip-path: inset(0 0 0 var(--split, 50%)); }
+.ba-range {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none;
+}
+.ba-handle {
+  position: absolute; top: 0; bottom: 0; left: var(--split, 50%);
+  width: 2px; background: var(--safety); pointer-events: none; transform: translateX(-1px);
+}
+.ba-handle::after {
+  content: "";
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--safety);
+  box-shadow: 0 2px 10px rgba(0,0,0,.3);
+}
+.ba-handle::before {
+  content: "";
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  z-index: 1; width: 16px; height: 8px;
+  clip-path: polygon(0 50%, 32% 0, 32% 100%, 68% 0, 68% 100%, 100% 50%);
+  background: var(--on-safety);
+}
+.ba-tag {
+  position: absolute; bottom: .8rem; z-index: 2;
+  font-family: "Roboto Mono", monospace; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase;
+  background: var(--ink); color: var(--ground); padding: .32rem .6rem;
+  pointer-events: none;
+}
+.ba-tag.l { left: .8rem; }
+.ba-tag.r { right: .8rem; background: var(--safety-ui); color: var(--on-safety); }
+.ba-tag.job { top: .8rem; left: .8rem; bottom: auto; background: color-mix(in srgb, var(--ink) 82%, transparent); }
+.ba-range:focus-visible + .ba-handle::after { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.ba-facts { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.ba-facts li { background: var(--surface); display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1.1rem; font-size: .92rem; }
+.ba-facts dt, .ba-facts .k { font-family: "Roboto Mono", monospace; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.ba-facts .v { font-weight: 600; }
+
+/* --- Process: a real sequence, so the numbers mean something ----------- */
+.steps { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); counter-reset: step; }
+@media (min-width: 720px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.step {
+  background: var(--surface); padding: clamp(1.4rem, 3vw, 2rem);
+  display: flex; flex-direction: column; gap: .6rem;
+}
+.step .n {
+  font-family: "Bebas Neue", sans-serif; font-size: 2.4rem; line-height: .8;
+  color: var(--line-strong);
+}
+.step h3 { font-size: var(--step-1); }
+.step p { margin: 0; color: var(--ink-2); font-size: .92rem; }
+.step .when { font-family: "Roboto Mono", monospace; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--safety-text); }
+
+/* --- Work gallery ------------------------------------------------------- */
+.work { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+@media (min-width: 700px) { .work { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1050px) { .work { grid-template-columns: repeat(3, 1fr); } }
+.job { border: 1px solid var(--line); background: var(--surface); overflow: hidden; display: flex; flex-direction: column; }
+.job .pic { aspect-ratio: 4 / 3; position: relative; overflow: hidden; background: var(--surface-2); }
+.job .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.job:hover .pic svg { transform: scale(1.045); }
+.job .body { padding: 1.15rem 1.25rem 1.35rem; display: flex; flex-direction: column; gap: .45rem; }
+.job h3 { font-size: var(--step-1); }
+.job .meta { font-family: "Roboto Mono", monospace; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.job .cost { margin-top: .3rem; font-size: .9rem; color: var(--ink-2); }
+.job .cost b { color: var(--ink); }
+
+/* --- Testimonials ------------------------------------------------------- */
+.says { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+@media (min-width: 820px) { .says { grid-template-columns: repeat(3, 1fr); } }
+.say { border: 1px solid var(--line); border-top: 3px solid var(--safety); background: var(--surface); padding: clamp(1.4rem, 3vw, 1.9rem); display: flex; flex-direction: column; gap: 1rem; }
+.say .stars { color: var(--safety); letter-spacing: .18em; font-size: .9rem; }
+.say blockquote { margin: 0; font-size: 1.02rem; color: var(--ink); }
+.say .who { margin-top: auto; font-family: "Roboto Mono", monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.say .who b { display: block; font-size: .82rem; letter-spacing: .06em; color: var(--ink); font-weight: 600; }
+
+/* --- Estimate form ------------------------------------------------------ */
+.quote { background: var(--ink); color: var(--ground); }
+.quote .wrap { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+@media (min-width: 940px) { .quote .wrap { grid-template-columns: .9fr 1.1fr; align-items: start; } }
+.quote h2 { font-size: var(--step-3); }
+.quote .annot { color: color-mix(in srgb, var(--ground) 62%, transparent); }
+.quote p { color: color-mix(in srgb, var(--ground) 78%, transparent); }
+.quote .promise { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: .8rem; }
+.quote .promise li { display: flex; gap: .7rem; align-items: flex-start; font-size: .95rem; color: color-mix(in srgb, var(--ground) 84%, transparent); }
+.quote .promise svg { color: var(--safety); flex: none; margin-top: .18rem; }
+
+form { background: var(--surface); color: var(--ink); padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1rem; }
+.field { display: grid; gap: .38rem; }
+.field label { font-family: "Roboto Mono", monospace; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.field input, .field select, .field textarea {
+  font: inherit; font-size: .98rem;
+  padding: .78rem .9rem;
+  border: 1px solid var(--line-strong);
+  background: var(--ground);
+  color: var(--ink);
+  border-radius: 0;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--safety); }
+.two { display: grid; gap: 1rem; }
+@media (min-width: 560px) { .two { grid-template-columns: 1fr 1fr; } }
+.fineprint { font-size: .8rem; color: var(--ink-3); margin: 0; }
+.formnote {
+  display: none; gap: .6rem; align-items: flex-start;
+  border: 1px solid var(--safety); background: color-mix(in srgb, var(--safety) 10%, var(--surface));
+  padding: .85rem 1rem; font-size: .9rem;
+}
+.formnote.on { display: flex; }
+.formnote svg { color: var(--safety); flex: none; margin-top: .15rem; }
+
+/* --- FAQ ---------------------------------------------------------------- */
+.faq { border-top: 1px solid var(--line); max-width: 900px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 1.25rem 2.5rem 1.25rem 0; position: relative;
+  font-size: var(--step-1); font-weight: 600;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; position: absolute; right: .4rem; top: 50%; width: 14px; height: 14px;
+  border-right: 2px solid var(--safety); border-bottom: 2px solid var(--safety);
+  transform: translateY(-70%) rotate(45deg); transition: transform .22s ease;
+}
+.faq details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
+.faq .a { padding: 0 0 1.4rem; color: var(--ink-2); max-width: var(--measure); }
+.faq .a p { margin: 0; }
+
+/* --- Area --------------------------------------------------------------- */
+.areas { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.6rem 0 0; }
+.areas li {
+  font-family: "Roboto Mono", monospace; font-size: .74rem; letter-spacing: .08em;
+  border: 1px solid var(--line); background: var(--surface); padding: .48rem .8rem; color: var(--ink-2);
+}
+
+/* --- Footer ------------------------------------------------------------- */
+footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: var(--bay) 2rem; }
+.foot-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 800px) { .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+footer h4 { font-family: "Roboto Mono", monospace; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 1rem; font-weight: 500; }
+footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+footer a { text-decoration: none; color: var(--ink-2); }
+footer a:hover { color: var(--safety-text); }
+.legal {
+  margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+  font-size: .8rem; color: var(--ink-3);
+}
+.demo-note {
+  margin-top: 1.2rem; padding: 1rem 1.1rem; border: 1px dashed var(--line-strong);
+  font-size: .84rem; color: var(--ink-3); max-width: var(--measure);
+}
+
+/* --- Mobile call bar ---------------------------------------------------- */
+.callbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+.callbar a {
+  padding: .95rem .5rem; text-align: center; text-decoration: none;
+  font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.callbar a:first-child { background: var(--safety-ui); color: var(--on-safety); }
+.callbar a:last-child { color: var(--ink); }
+@media (min-width: 640px) { .callbar { display: none; } }
+@media (max-width: 639px) { body { padding-bottom: 54px; } }
+
+/* --- Motion: one reveal, used everywhere, off when unwelcome ----------- */
+/* Hidden only once JS has confirmed it can put it back. Without the .js
+   guard a scripting failure, or an IntersectionObserver that never fires,
+   leaves half the page blank — and a blank page is a worse outcome than an
+   unanimated one by a wide margin. */
+.js .rise { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.js .rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .js .rise, .rise { opacity: 1; transform: none; }
+  .job .pic svg { transition: none; }
+}
+</style>
+
+</head>
+<body>
+<script>document.documentElement.className += " js";</script>
+<!-- ============================ TOP BAR ============================== -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="tag">Demo site · sample company</span>
+    <a class="byline" href="#built-by">Made by <b>RTO ZAY</b></a>
+  </div>
+</div>
+
+<!-- ============================ HEADER =============================== -->
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <span class="mark"><span>N</span></span>
+      <span>
+        <span class="name">Northgate</span>
+        <span class="sub">Contracting</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#services">Services</a>
+      <a href="#work">Our work</a>
+      <a href="#process">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="tel:+19735550142">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      (973) 555-0142
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============================ HERO ============================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="annot">Licensed general contractor · Est. 2004</p>
+          <h1>Built right<br>the first<br><em>time.</em></h1>
+          <div class="dimline">
+            <span>NJ HIC #13VH09284700</span>
+            <span class="rule"></span>
+            <span>21 YRS</span>
+          </div>
+          <p class="lede">
+            Roofing, siding, kitchens and additions across Essex and Union County.
+            One crew, one foreman, and a written price that does not move once
+            we shake on it.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#estimate">Get a free estimate</a>
+            <a class="btn btn-ghost btn-lg" href="tel:+19735550142">Call (973) 555-0142</a>
+          </div>
+          <ul class="chips">
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>Licensed &amp; insured</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>10-year workmanship warranty</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>Free written estimates</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>Financing available</li>
+          </ul>
+        </div>
+
+        <div class="ba" id="ba">
+          <svg viewBox="0 0 640 440" role="img" aria-label="A tired house before renovation">
+            <defs>
+              <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8E9AA3"/><stop offset="1" stop-color="#C3C7C6"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="440" fill="url(#skyB)"/>
+            <rect y="340" width="640" height="100" fill="#7E8676"/>
+            <rect y="336" width="640" height="8" fill="#6B7364"/>
+            <!-- body -->
+            <rect x="120" y="180" width="400" height="160" fill="#A9A093"/>
+            <g stroke="#968D80" stroke-width="2">
+              <path d="M120 208h400M120 236h400M120 264h400M120 292h400M120 320h400"/>
+            </g>
+            <!-- roof -->
+            <path d="M100 184 320 74l220 110z" fill="#5C5750"/>
+            <path d="M138 176 320 85l60 30-182 91z" fill="#4E4942" opacity=".55"/>
+            <path d="M330 120 470 176h-90z" fill="#464139" opacity=".5"/>
+            <!-- windows -->
+            <rect x="164" y="214" width="76" height="72" fill="#6E7A80"/>
+            <rect x="164" y="214" width="76" height="72" fill="none" stroke="#8A8175" stroke-width="6"/>
+            <rect x="400" y="214" width="76" height="72" fill="#6E7A80"/>
+            <rect x="400" y="214" width="76" height="72" fill="none" stroke="#8A8175" stroke-width="6"/>
+            <!-- door -->
+            <rect x="288" y="248" width="66" height="92" fill="#7A6A55"/>
+            <circle cx="342" cy="296" r="4" fill="#C8B98F"/>
+            <!-- wear -->
+            <path d="M212 300c14 18 8 30 22 40" stroke="#8C8375" stroke-width="3" fill="none"/>
+            <path d="M452 196c-10 22 4 30-6 46" stroke="#8C8375" stroke-width="3" fill="none"/>
+            <rect x="120" y="330" width="400" height="10" fill="#8E8578" opacity=".6"/>
+          </svg>
+
+          <svg class="after" viewBox="0 0 640 440" role="img" aria-label="The same house after renovation">
+            <defs>
+              <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5E9AC8"/><stop offset="1" stop-color="#CFE2ED"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="440" fill="url(#skyA)"/>
+            <rect y="340" width="640" height="100" fill="#6B9457"/>
+            <rect y="336" width="640" height="8" fill="#5A7F49"/>
+            <!-- body -->
+            <rect x="120" y="180" width="400" height="160" fill="#EDEAE4"/>
+            <g stroke="#DAD5CC" stroke-width="2">
+              <path d="M120 208h400M120 236h400M120 264h400M120 292h400M120 320h400"/>
+            </g>
+            <!-- roof -->
+            <path d="M100 184 320 74l220 110z" fill="#2F3941"/>
+            <path d="M138 176 320 85l40 20-182 91z" fill="#3C4750" opacity=".7"/>
+            <!-- windows -->
+            <rect x="164" y="214" width="76" height="72" fill="#BEDCEC"/>
+            <path d="M164 214 240 286M240 214 164 286" stroke="#DCEEF7" stroke-width="4" opacity=".7"/>
+            <rect x="164" y="214" width="76" height="72" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <rect x="400" y="214" width="76" height="72" fill="#BEDCEC"/>
+            <path d="M400 214 476 286M476 214 400 286" stroke="#DCEEF7" stroke-width="4" opacity=".7"/>
+            <rect x="400" y="214" width="76" height="72" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- door + light -->
+            <rect x="288" y="248" width="66" height="92" fill="#E8590C"/>
+            <circle cx="344" cy="296" r="4.5" fill="#FFE7B0"/>
+            <rect x="272" y="240" width="98" height="9" fill="#FFFFFF"/>
+            <!-- planting -->
+            <circle cx="150" cy="336" r="20" fill="#4F7C3E"/>
+            <circle cx="180" cy="340" r="14" fill="#5E8F49"/>
+            <circle cx="500" cy="338" r="18" fill="#4F7C3E"/>
+            <rect x="252" y="330" width="140" height="10" fill="#C9C3B8"/>
+          </svg>
+
+          <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50"
+                 aria-label="Drag to compare before and after">
+          <div class="ba-handle" aria-hidden="true"></div>
+          <span class="ba-tag l">Before</span>
+          <span class="ba-tag job">Job #4471 · Belleville</span>
+          <span class="ba-tag r">After</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STATS ============================== -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><div class="num" data-count="1240">0</div><div class="cap">Jobs completed</div></div>
+      <div class="stat"><div class="num" data-count="21">0</div><div class="cap">Years in business</div></div>
+      <div class="stat"><div class="num" data-count="4.9" data-dec="1">0</div><div class="cap">Average rating</div></div>
+      <div class="stat"><div class="num"><span>10</span></div><div class="cap">Year warranty</div></div>
+    </div>
+  </div>
+
+  <!-- ============================ SERVICES =========================== -->
+  <section class="bay" id="services">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="annot">What we do</p>
+        <h2>Six trades, one crew, no subcontractor roulette.</h2>
+        <p>Every job below is run by a Northgate foreman who is on site daily and answers his phone. Prices are the honest starting range for Essex County — your written estimate is fixed.</p>
+      </div>
+
+      <div class="services rise">
+        <article class="svc">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 10-7 10 7"/><path d="M4 10v11h16V10"/><path d="M9 21v-6h6v6"/></svg></span>
+          <span class="no">01 / ROOF</span>
+          <h3>Roofing</h3>
+          <p>Full tear-off and replacement, architectural shingle or standing seam. Ice-and-water shield to code, ridge vent, and the old roof hauled the same day.</p>
+          <span class="from">From <b>$9,400</b> · 2–4 days</span>
+        </article>
+
+        <article class="svc">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M8 3v18M16 3v18"/></svg></span>
+          <span class="no">02 / EXTERIOR</span>
+          <h3>Siding &amp; trim</h3>
+          <p>James Hardie fiber cement and insulated vinyl. We wrap, flash and caulk properly, which is the part that decides whether it lasts twenty years or eight.</p>
+          <span class="from">From <b>$12,800</b> · 4–7 days</span>
+        </article>
+
+        <article class="svc">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 11h18M9 4v7M14 15h4"/></svg></span>
+          <span class="no">03 / INTERIOR</span>
+          <h3>Kitchen remodels</h3>
+          <p>Cabinets, counters, tile, lighting and the electrical behind it. We build a dust wall and give you a working sink for all but two days of the job.</p>
+          <span class="from">From <b>$24,000</b> · 3–5 weeks</span>
+        </article>
+
+        <article class="svc">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M6 12V7a3 3 0 0 1 6 0v1"/><path d="M8 20v2M16 20v2"/></svg></span>
+          <span class="no">04 / INTERIOR</span>
+          <h3>Bathrooms</h3>
+          <p>Full gut to finished tile, including the waterproofing nobody sees. Curbless showers and grab-bar blocking if you are planning to stay put.</p>
+          <span class="from">From <b>$14,500</b> · 2–3 weeks</span>
+        </article>
+
+        <article class="svc">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M5 17v-6M12 17v-6M19 17v-6M3 11h18l-2-4H5z"/></svg></span>
+          <span class="no">05 / OUTDOOR</span>
+          <h3>Decks &amp; patios</h3>
+          <p>Composite or pressure-treated framing done to span tables, permitted and inspected. Footings below frost line, because the alternative moves.</p>
+          <span class="from">From <b>$8,200</b> · 1–2 weeks</span>
+        </article>
+
+        <article class="svc">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l7-5 7 5v12"/><path d="M17 13h4v8h-4"/><path d="M8 21v-6h4v6"/></svg></span>
+          <span class="no">06 / STRUCTURE</span>
+          <h3>Additions &amp; dormers</h3>
+          <p>Architect drawings, town permits and framing through finish. We handle the inspections and tell you honestly when a plan will not pass.</p>
+          <span class="from">From <b>$68,000</b> · 3–5 months</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ WORK =============================== -->
+  <section class="bay" id="work">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="annot">Recent work</p>
+        <h2>Jobs we finished this year.</h2>
+        <p>Real timelines and real ranges, because a contractor who will not talk about money before the estimate is a contractor who will surprise you after it.</p>
+      </div>
+
+      <div class="work rise">
+        <article class="job">
+          <div class="pic">
+            <svg viewBox="0 0 400 300" role="img" aria-label="A new dark shingle roof on a colonial">
+              <rect width="400" height="300" fill="#B7CBD9"/>
+              <rect y="220" width="400" height="80" fill="#6B9457"/>
+              <path d="M40 230 200 110l160 120z" fill="#2F3941"/>
+              <path d="M70 226 200 128l40 22-130 76z" fill="#3E4A54" opacity=".8"/>
+              <rect x="90" y="230" width="220" height="70" fill="#E7E3DB"/>
+              <rect x="130" y="248" width="42" height="42" fill="#BEDCEC" stroke="#fff" stroke-width="5"/>
+              <rect x="228" y="248" width="42" height="42" fill="#BEDCEC" stroke="#fff" stroke-width="5"/>
+              <circle cx="330" cy="60" r="26" fill="#F2D68B" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="meta">Roofing · Bloomfield, NJ</span>
+            <h3>Full tear-off, 32 squares</h3>
+            <p class="cost">Architectural shingle, new ridge vent and flashing. <b>3 days · $14,900</b></p>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="pic">
+            <svg viewBox="0 0 400 300" role="img" aria-label="A renovated kitchen with an island">
+              <rect width="400" height="300" fill="#EFEBE4"/>
+              <rect y="200" width="400" height="100" fill="#D8D2C7"/>
+              <rect x="30" y="90" width="150" height="70" fill="#2F3941"/>
+              <rect x="220" y="90" width="150" height="70" fill="#2F3941"/>
+              <path d="M105 90v70M295 90v70" stroke="#4A5560" stroke-width="3"/>
+              <rect x="30" y="176" width="340" height="14" fill="#3F4A52"/>
+              <rect x="30" y="190" width="340" height="40" fill="#E7E3DB"/>
+              <rect x="140" y="214" width="130" height="60" fill="#E8590C"/>
+              <rect x="140" y="206" width="130" height="10" fill="#3F4A52"/>
+              <circle cx="200" cy="140" r="9" fill="#F2D68B"/>
+              <path d="M200 90v42" stroke="#8A939C" stroke-width="2"/>
+              <rect x="186" y="180" width="28" height="6" fill="#9AA3AB"/>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="meta">Kitchen · Montclair, NJ</span>
+            <h3>Gut remodel with island</h3>
+            <p class="cost">Custom cabinets, quartz tops, rewired lighting. <b>4 weeks · $41,200</b></p>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="pic">
+            <svg viewBox="0 0 400 300" role="img" aria-label="A composite deck with railings">
+              <rect width="400" height="300" fill="#A8C6DA"/>
+              <rect y="210" width="400" height="90" fill="#6B9457"/>
+              <rect x="0" y="150" width="120" height="150" fill="#E7E3DB"/>
+              <rect x="110" y="180" width="290" height="16" fill="#8A6A4A"/>
+              <g fill="#A07A52">
+                <rect x="110" y="196" width="290" height="10"/>
+                <rect x="110" y="210" width="290" height="10"/>
+                <rect x="110" y="224" width="290" height="10"/>
+              </g>
+              <g fill="#6E5238">
+                <rect x="130" y="234" width="12" height="50"/>
+                <rect x="250" y="234" width="12" height="50"/>
+                <rect x="368" y="234" width="12" height="50"/>
+              </g>
+              <g fill="#3F4A52">
+                <rect x="120" y="120" width="9" height="62"/>
+                <rect x="240" y="120" width="9" height="62"/>
+                <rect x="360" y="120" width="9" height="62"/>
+                <rect x="118" y="118" width="255" height="8"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="meta">Deck · Nutley, NJ</span>
+            <h3>16×24 composite deck</h3>
+            <p class="cost">Permitted, inspected, footings below frost. <b>9 days · $19,600</b></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ COMPARE ============================ -->
+  <section class="bay">
+    <div class="wrap">
+      <div class="ba-shell">
+        <div class="rise">
+          <p class="annot">Job #4471 · Belleville, NJ</p>
+          <h2 style="font-size:var(--step-3);margin-top:1rem">Siding, roof and windows in eleven days.</h2>
+          <p style="color:var(--ink-2)">The owners had been quoted eighteen weeks by the last contractor who looked at it. The before-and-after at the top of this page is this house &mdash; drag the handle across it.</p>
+          <ul class="ba-facts">
+            <li><span class="k">Scope</span><span class="v">Roof · siding · 9 windows</span></li>
+            <li><span class="k">On site</span><span class="v">11 working days</span></li>
+            <li><span class="k">Final cost</span><span class="v">$38,750</span></li>
+            <li><span class="k">Change orders</span><span class="v">None</span></li>
+          </ul>
+        </div>
+        <div class="rise">
+          <p style="font-size:.92rem;color:var(--ink-2);border-left:3px solid var(--safety);padding-left:1.1rem;margin:0">
+            “They started on a Monday and were gone the Friday after next, and the
+            street looked like nobody had been there. The estimate we signed is
+            the number we paid.”
+          </p>
+          <p class="mono" style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:1rem;padding-left:1.1rem">
+            D. Ferraro · Belleville
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PROCESS =========================== -->
+  <section class="bay" id="process">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="annot">How it works</p>
+        <h2>Four steps. You always know which one you are in.</h2>
+      </div>
+      <div class="steps rise">
+        <div class="step">
+          <span class="n">01</span>
+          <span class="when">Same day</span>
+          <h3>You call</h3>
+          <p>A person picks up between 7am and 7pm. Tell us what is wrong and we will tell you on the phone whether it is something we do.</p>
+        </div>
+        <div class="step">
+          <span class="n">02</span>
+          <span class="when">Within 48 hrs</span>
+          <h3>We measure</h3>
+          <p>A foreman comes out, gets on the roof or under the sink, and writes a fixed price. Free, and no one calls you afterwards to chase it.</p>
+        </div>
+        <div class="step">
+          <span class="n">03</span>
+          <span class="when">You choose the date</span>
+          <h3>We build</h3>
+          <p>Same crew start to finish. Dust walls go up, the site gets swept daily, and you get a text each evening saying what happened.</p>
+        </div>
+        <div class="step">
+          <span class="n">04</span>
+          <span class="when">Before final payment</span>
+          <h3>We walk it</h3>
+          <p>We walk the job together and write a punch list. Nothing is called finished until you have signed that list off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ REVIEWS =========================== -->
+  <section class="bay" id="reviews">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="annot">Reviews</p>
+        <h2>What the neighbours said.</h2>
+      </div>
+      <div class="says rise">
+        <article class="say">
+          <div class="stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>Third contractor we called and the only one who showed up when he said he would. The roof was done in two days and the yard was cleaner than when they got here.</blockquote>
+          <p class="who"><b>Marisol Reyes</b>Roof replacement · Irvington</p>
+        </article>
+        <article class="say">
+          <div class="stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>They found rot behind the old siding and called me out to look at it before touching anything. No surprise invoice, just an honest conversation and a fair number.</blockquote>
+          <p class="who"><b>Tom Bledsoe</b>Siding &amp; trim · Maplewood</p>
+        </article>
+        <article class="say">
+          <div class="stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>We cooked in our own kitchen every night but two. I did not think that was possible during a full remodel and I have told four people about it since.</blockquote>
+          <p class="who"><b>Priya Raman</b>Kitchen remodel · Montclair</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ESTIMATE ========================== -->
+  <section class="bay quote" id="estimate">
+    <div class="wrap">
+      <div class="rise">
+        <p class="annot">Free estimate</p>
+        <h2 style="margin-top:1rem">Tell us what needs doing.</h2>
+        <p>Most estimates are booked within a day and take about forty minutes on site. There is no charge and nobody will ring you twice.</p>
+        <ul class="promise">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>A fixed written price, not a range that grows</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>Licence and insurance certificates emailed with it</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>A start date you pick, held for fourteen days</li>
+        </ul>
+      </div>
+
+      <form id="estimate-form" novalidate>
+        <div class="formnote" id="formnote" role="status">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <span id="formnote-text"></span>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Dana Whitfield">
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(973) 555-0142">
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-town">Town</label>
+            <input id="f-town" name="town" type="text" placeholder="Bloomfield">
+          </div>
+          <div class="field">
+            <label for="f-job">What needs doing</label>
+            <select id="f-job" name="job">
+              <option>Roofing</option>
+              <option>Siding &amp; trim</option>
+              <option>Kitchen remodel</option>
+              <option>Bathroom</option>
+              <option>Deck or patio</option>
+              <option>Addition or dormer</option>
+              <option>Something else</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-detail">Anything we should know</label>
+          <textarea id="f-detail" name="detail" rows="3" placeholder="Two leaks over the back bedroom after heavy rain."></textarea>
+        </div>
+        <button class="btn btn-primary btn-lg" type="submit" style="width:100%">Request my free estimate</button>
+        <p class="fineprint">
+          Demo form — nothing is sent anywhere. On a live site this lands in your
+          inbox and your phone within seconds.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ =============================== -->
+  <section class="bay" id="faq">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="annot">Questions</p>
+        <h2>The ones we get asked every week.</h2>
+      </div>
+      <div class="faq rise">
+        <details open>
+          <summary>Are you licensed and insured?</summary>
+          <div class="a"><p>Yes — NJ Home Improvement Contractor #13VH09284700, with general liability and workers' compensation. Both certificates are emailed with every estimate before you are asked to decide anything.</p></div>
+        </details>
+        <details>
+          <summary>Do you charge for estimates?</summary>
+          <div class="a"><p>No. A foreman comes out, measures properly, and leaves you a written fixed price. If the job is not something we do well we will say so and point you at someone who does.</p></div>
+        </details>
+        <details>
+          <summary>How firm is the price?</summary>
+          <div class="a"><p>Firm. The only thing that changes it is something genuinely hidden — rot behind siding, a cracked joist — and in that case we stop, call you out to look at it, and agree the number before anyone picks a tool back up.</p></div>
+        </details>
+        <details>
+          <summary>Who is actually on my property?</summary>
+          <div class="a"><p>Our own crew, with one named foreman for the whole job. We do not sell the work on to whoever is cheapest that week, which is the usual reason a job goes sideways.</p></div>
+        </details>
+        <details>
+          <summary>Do you handle permits?</summary>
+          <div class="a"><p>We pull them and we meet the inspector. If a plan will not pass, you will hear that from us before you have paid for drawings rather than after.</p></div>
+        </details>
+      </div>
+
+      <div style="margin-top:clamp(3rem,6vw,4.5rem)" class="rise">
+        <p class="annot">Where we work</p>
+        <h2 style="font-size:var(--step-2);margin-top:.9rem">Essex and Union County, plus the towns on the line.</h2>
+        <ul class="areas">
+          <li>Bloomfield</li><li>Montclair</li><li>Nutley</li><li>Belleville</li>
+          <li>Maplewood</li><li>South Orange</li><li>Irvington</li><li>West Orange</li>
+          <li>Livingston</li><li>Union</li><li>Cranford</li><li>Summit</li>
+          <li>Millburn</li><li>Verona</li><li>Caldwell</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ FOOTER ============================= -->
+<footer id="built-by">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:1.1rem">
+          <span class="mark"><span>N</span></span>
+          <span>
+            <span class="name">Northgate</span>
+            <span class="sub">Contracting</span>
+          </span>
+        </a>
+        <p style="color:var(--ink-2);max-width:38ch;margin:0">
+          General contracting in Essex and Union County since 2004. Licensed,
+          insured, and answering the phone.
+        </p>
+        <p class="mono" style="font-size:.74rem;letter-spacing:.1em;color:var(--ink-3);margin-top:1.2rem">
+          NJ HIC #13VH09284700
+        </p>
+      </div>
+
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="tel:+19735550142" class="mono">(973) 555-0142</a></li>
+          <li><a href="mailto:office@northgate.example">office@northgate.example</a></li>
+          <li style="color:var(--ink-3)">Mon–Sat, 7am–7pm</li>
+          <li style="color:var(--ink-3)">414 Bloomfield Ave, Bloomfield NJ</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Roofing</a></li>
+          <li><a href="#services">Siding &amp; trim</a></li>
+          <li><a href="#services">Kitchens</a></li>
+          <li><a href="#services">Bathrooms</a></li>
+          <li><a href="#services">Decks &amp; patios</a></li>
+          <li><a href="#services">Additions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="demo-note">
+      <strong>This is a demonstration site.</strong> Northgate Contracting is a
+      sample company invented for this demo — the licence number, address,
+      reviews and phone number are not real, and no form on this page sends
+      anything. It exists to show what a finished contractor site looks like.
+    </div>
+
+    <div class="legal">
+      <span>© 2026 Northgate Contracting (demo). All rights reserved.</span>
+      <a class="byline" href="https://github.com/rtxzayy-sketch" style="color:var(--ink-2)">Made by <b>RTO ZAY</b></a>
+    </div>
+  </div>
+</footer>
+
+<nav class="callbar" aria-label="Quick contact">
+  <a href="tel:+19735550142">Call now</a>
+  <a href="#estimate">Free estimate</a>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* --- Before/after. A range input rather than pointer maths, so it works
+         from the keyboard and reports its value to a screen reader for free. */
+  var ba = document.getElementById("ba");
+  var range = document.getElementById("ba-range");
+  if (ba && range) {
+    var paint = function () { ba.style.setProperty("--split", range.value + "%"); };
+    range.addEventListener("input", paint);
+    paint();
+  }
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --- Scroll reveal, one shared class. Elements are shown immediately when
+         IntersectionObserver is unavailable, so nothing can end up invisible. */
+  var risers = document.querySelectorAll(".rise");
+  var revealAll = function () {
+    risers.forEach(function (el) { el.classList.add("in"); });
+  };
+
+  if (!("IntersectionObserver" in window) || reduced) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "200px 0px 0px 0px", threshold: 0 });
+    risers.forEach(function (el) { io.observe(el); });
+
+    /* The safety net. A fast jump to the bottom, a restored scroll position, a
+       printed page or a screenshot can all leave elements the observer never
+       reported on — and those stay invisible for ever. After a few seconds
+       nothing is worth hiding, so everything comes back regardless. */
+    setTimeout(revealAll, 2500);
+    window.addEventListener("beforeprint", revealAll);
+  }
+
+  /* --- Counters. They run once, when the row is actually looked at. */
+  var counters = document.querySelectorAll("[data-count]");
+  // 1240 reads as a part number; 1,240 reads as an achievement.
+  var fmt = function (n, dec) {
+    return n.toLocaleString("en-US", {
+      minimumFractionDigits: dec, maximumFractionDigits: dec
+    });
+  };
+  var runCount = function (el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+    if (reduced) { el.textContent = target.toFixed(dec); return; }
+    var start = performance.now(), dur = 1100;
+    var tick = function (now) {
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased, dec);
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = fmt(target, dec);
+    };
+    requestAnimationFrame(tick);
+  };
+  if (!("IntersectionObserver" in window)) {
+    counters.forEach(runCount);
+  } else {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { runCount(e.target); co.unobserve(e.target); }
+      });
+    }, { threshold: .25 });
+    counters.forEach(function (el) { co.observe(el); });
+    // A stat that never animates must still show its number, not a zero.
+    setTimeout(function () {
+      counters.forEach(function (el) {
+        if (el.textContent.trim() === "0") runCount(el);
+      });
+    }, 2500);
+  }
+
+  /* --- The estimate form. It validates and reports like a real one, then says
+         plainly that it is a demo rather than pretending to have sent. */
+  var form = document.getElementById("estimate-form");
+  var note = document.getElementById("formnote");
+  var noteText = document.getElementById("formnote-text");
+  if (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = form.elements.name.value.trim();
+      var phone = form.elements.phone.value.replace(/\D/g, "");
+      var problem = null;
+      if (!name) problem = "Add your name so we know who we are calling back.";
+      else if (phone.length < 10) problem = "That phone number is too short — we need all ten digits.";
+
+      note.classList.add("on");
+      if (problem) {
+        noteText.textContent = problem;
+        (problem.indexOf("name") > -1 ? form.elements.name : form.elements.phone).focus();
+        return;
+      }
+      noteText.textContent =
+        "Thanks " + name.split(" ")[0] + " — on the real site this would already be in the office inbox " +
+        "and on the foreman's phone. Nothing was sent: this page is a demo.";
+      form.reset();
+    });
+  }
+})();
+</script>
+</body>
+</html>
